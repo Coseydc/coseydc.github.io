@@ -43,16 +43,63 @@ const trophyLabels=[
  ['Holzsockel','Wooden base'],['Schaltplan','Circuit sketch'],['Elektronik','Electronics'],['Montage','Assembly']
 ]
 const labels={M:'3D',V:'Video'}
-const hexLabels={
- 7:['Gesamtansicht','Overview'],
- 6:['Roboterbein','Robot leg'],
- V:['Demo-Video','Demo video'],3:['Elektronikträger','Electronics mount'],
- 4:['Montage','Assembly'],5:['Live-Demo','Live demo']
-}
-function hexSoftware(){
- return `<section class="hexSoftware"><h3>${tr('Software und Live-Demo','Software and live demo')}</h3>
- <p>${tr('In der Live-Demo steuern wir den Hexapod mit der Tastatur oder einem Gamepad. Mit R oder der Y-Taste am Controller richtet er sich auf. Beim Laufen wechseln sich zwei Dreiergruppen ab. Während drei Füsse den Körper tragen, schwingen die anderen drei zum nächsten Aufsetzpunkt. In Hexapod Studio lassen sich Schrittlänge, Schrittfrequenz und Fusshöhe einstellen.','In the live demo, we control the hexapod with a keyboard or gamepad. Pressing R on the keyboard or Y on the controller makes it stand up. When it walks, three feet support the body while the other three swing to their next footholds. The two groups then switch roles. In Hexapod Studio, we can adjust stride length, step frequency and foot clearance.')}</p>
- <p>${tr('Wie die Software arbeitet, sieht man besonders gut im Stand. Wir können den Körper zur Seite oder nach vorne neigen, während die Füsse an ihren Positionen bleiben. Dafür berechnet Hexapod Studio mit inverser Kinematik aus der gewünschten Fussposition für jedes Bein drei Gelenkwinkel. Das 3D-Modell in der Steuerungssoftware zeigt die 18 Sollwinkel. Die Software prüft diese Werte und berücksichtigt die Nullstellung und Drehrichtung jedes Servos, bevor der ESP32 die Bewegung über zwei Servomodule ausführt.','The control software is easiest to see at work when the robot is standing still. We can tilt its body sideways or forwards while its feet stay in place. Hexapod Studio uses inverse kinematics to calculate three joint angles per leg from the desired foot position. Its 3D model displays all 18 target angles. The software checks these values and accounts for each servo’s zero position and direction of rotation before the ESP32 drives the servos through two control modules.')}</p></section>`
+function openHexStory(p){
+ const shot=(id,number,title,caption)=>{
+  const [width,height]=[null,[1341,1200],[1109,1200],[1421,681],[1277,791],[1397,640],[2000,1500],[2000,1500],[2000,1500]][id]
+  return `
+  <figure>
+   <a href="media/hex${id}.webp" target="_blank" rel="noopener" aria-label="${title} · ${tr('In voller Grösse öffnen','Open full size')}">
+    <img src="media/hex${id}.webp" alt="${title}" width="${width}" height="${height}" ${id===7?'':'loading="lazy"'}></a>
+   ${note(number,title,caption)}
+  </figure>`
+ }
+ const note=(number,title,caption)=>`<figcaption><h3><span>${number}</span>${title}</h3><p>${caption}</p></figcaption>`
+ show(`<small>FHNW</small><h2 id="title">${name(p)}</h2>
+ <div class="hexStory">
+ ${shot(7,'01',tr('Sechs Beine, 18 Servos','Six Legs, 18 Servos'),
+ tr('Ich habe die Mechanik in Fusion 360 konstruiert, die Teile gedruckt und den Hexapod montiert. Mein Projektpartner übernahm die Elektronik und die Software.','I designed the mechanism in Fusion 360, printed the parts and assembled the hexapod. My teammate handled the electronics and software.'))}
+ ${shot(6,'02',tr('Ein Bein am Tischrand','A Single Leg on the Workbench'),
+ tr('Am weissen Prototyp sind die drei Gelenke gut zu erkennen. Ein Servo schwenkt das Bein, die beiden anderen heben den Fuss und verändern seine Reichweite.','The white prototype shows the three joints. One servo swings the leg, while the other two lift the foot and adjust how far it reaches.'))}
+ <figure><div class="model">${tr('3D-Modell wird geladen …','Loading 3D model…')}</div>
+ ${note('03',tr('Vom Bein zum ganzen Roboter','From One Leg to the Full Robot'),tr('Dreh das Modell, um zu sehen, wie die sechs Beine am Mittelteil sitzen. Mit + und − kannst du die Gelenke genauer ansehen.','Rotate the model to see how the six legs attach to the central frame. Use + and − to inspect the joints.'))}</figure>
+ ${shot(3,'04',tr('Platz für die Elektronik','Making Room for Electronics'),
+ tr('Im CAD habe ich die Platinen auf dem Träger angeordnet. Unter ihnen bleibt Platz für die Kabel, die zu den Servos führen.','I laid out the boards on their mount in CAD, leaving space underneath for the servo cables.'))}
+ ${shot(4,'05',tr('35 Stunden und 30 Minuten Druckzeit','35 Hours and 30 Minutes of Printing'),
+ tr('Für die Bauteile habe ich PETG und flexibles TPU verwendet. Auf dem Tisch liegen die Teile für die sechs Beine neben den beiden Rahmenplatten.','I printed the parts in PETG and flexible TPU. The parts for the six legs are laid out beside the two frame plates.'))}
+ <div class="hexPair">
+ ${shot(1,'06',tr('Unter der Abdeckung','Under the Cover'),
+ tr('Die Kabel aller sechs Beine laufen in der Mitte zusammen. Zwei Servomodule steuern die 18 Antriebe an.','The cables from all six legs meet in the centre. Two servo controllers drive the 18 motors.'))}
+ ${shot(2,'07',tr('Blick von unten','Underneath the Robot'),
+ tr('Durch die Aussparung im unteren Rahmen ist der orangefarbene Akku zu sehen. Er sitzt zwischen den sechs Beinen.','The opening in the lower frame reveals the orange battery mounted between the six legs.'))}
+ </div>
+ ${shot(8,'08',tr('Die Füsse im Detail','A Closer Look at the Feet'),
+ tr('An den hellen Fussspitzen sieht man, wo der Roboter den Boden berührt. Direkt dahinter sitzen die Gelenke mit ihren runden Abdeckungen.','The light-coloured tips show where the robot touches the floor. Just behind them are the round covers over the joints.'))}
+ ${shot(5,'09',tr('Steuerung in Hexapod Studio','Control in Hexapod Studio'),
+ tr('Mit R auf der Tastatur oder Y am Gamepad richtet sich der Roboter auf. In Hexapod Studio stellen wir Schrittlänge, Schrittfrequenz und Fusshöhe ein.','Pressing R on the keyboard or Y on the gamepad makes the robot stand up. In Hexapod Studio we set the stride length, step frequency and foot clearance.'))}
+ <details><summary>${tr('Wie bleibt der Fuss beim Neigen am Boden?','How Does Each Foot Stay in Place as the Body Tilts?')}</summary>
+ <p>${tr('Wir geben vor, wo jeder Fuss stehen soll. Wenn wir den Körper neigen, berechnet Hexapod Studio mit inverser Kinematik die drei nötigen Gelenkwinkel pro Bein. Das Bildschirmmodell zeigt alle 18 Sollwinkel. Die Software berücksichtigt die Nullstellung und Drehrichtung jedes Servos, bevor der ESP32 die Befehle an die beiden Servomodule sendet.','We specify where each foot should stay. As we tilt the body, Hexapod Studio uses inverse kinematics to calculate the three joint angles for each leg. The on-screen model shows all 18 target angles. The software accounts for the zero position and direction of each servo before the ESP32 sends commands to the two servo controllers.')}</p></details>
+ <figure><video controls playsinline muted preload="metadata" aria-label="${tr('Hexapod in Bewegung','Hexapod in motion')}"><source src="media/hex.mp4#t=0.1" type="video/mp4"><source src="media/hex.webm#t=0.1" type="video/webm"></video>
+ ${note('10',tr('Der Dreibeingang in Bewegung','The Tripod Gait in Motion'),tr('Drei Füsse tragen den Körper, während die anderen drei zum nächsten Aufsetzpunkt schwingen. Dann wechseln die Gruppen. So läuft der Hexapod vorwärts, rückwärts und seitwärts und kann sich auf der Stelle drehen.','Three feet support the body while the other three swing forward to their next footholds. Then the groups switch roles. This lets the hexapod walk forwards, backwards and sideways and turn in place.'))}</figure>
+ </div>`)
+ const root=$('.hexStory .model')
+ const english=en
+ const observer=new IntersectionObserver(async entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return
+  observer.disconnect()
+  try{
+   const {view}=await import('./viewer.js?v=14')
+   if(!root.isConnected)return
+   const release=await view(root,'hex',english)
+   if(!root.isConnected){release?.();return}
+   root.querySelector('canvas').onwheel=null
+   dispose=release
+  }catch{
+   root.innerHTML='<img src="hexapod-cad.png" alt="Hexapod">'
+   root.nextElementSibling.querySelector('p').textContent=english?'The CAD drawing shows the six leg assemblies around the central frame.':'Die CAD-Zeichnung zeigt die sechs Beine rund um den Mittelteil.'
+  }
+ },{root:modal,rootMargin:'350px'})
+ observer.observe(root)
+ dispose=()=>observer.disconnect()
 }
 function render(){
  document.documentElement.lang=tr('de','en')
@@ -87,6 +134,7 @@ function clearMedia(){
 }
 function openProject(p){
  const [key,school,media]=p
+ if(key==='hex')return openHexStory(p)
  const src=key==='wind'?'<a href="https://inspiration.sjf.ch/dynamischer-auftrieb-und-stroemungswiderstand-eines-fluegelprofils/" target="_blank" rel="noopener">'+tr('Projekt bei Schweizer Jugend forscht','Swiss Youth in Science project')+'</a>':''
  show(`<small>${org(school)}${key==='aero'?' · Work in Progress':''}</small><h2 id="title">${name(p)}</h2><div id="stage"></div><div id="tabs"></div><p>${p[en?6:4]}</p>${src}`)
  const tabs=$('#tabs')
@@ -114,7 +162,6 @@ function openProject(p){
   tabs.className='windTabs'
   tabs.insertAdjacentHTML('afterend',`<a href="media/sjf-2022.pdf" target="_blank" rel="noopener">${tr('SJF-Poster 2022 öffnen','Open 2022 SJF poster')} (PDF) ↗</a>`)
  }
- if(key==='hex')$('article').insertAdjacentHTML('beforeend',hexSoftware())
  const aero=key==='aero'
  if(aero){
   tabs.className='aeroTabs'
@@ -134,7 +181,6 @@ function openProject(p){
   btn.textContent=labels[c]||tr('Bild ','Image ')+(++num)
   if(key==='trophy'&&c==='V')btn.textContent=tr('Frässimulation','Milling simulation')
   if(key==='trophy'&&trophyLabels[c])btn.textContent=tr(...trophyLabels[c])
-  if(key==='hex'&&hexLabels[c])btn.textContent=tr(...hexLabels[c])
   if(key==='lift'&&c!=='M')btn.textContent=tr(...[['Gesamtansicht','Overview'],['Top-down-Methode','Top-down design'],['Einzelteile','Components'],['Hubhöhe','Lift height']][c])
   if(key==='wind')btn.textContent=tr(...windLabels[c])
   if(key==='bunny')btn.textContent=tr(...({
@@ -157,9 +203,9 @@ function openProject(p){
    for(const item of tabs.querySelectorAll('button'))item.setAttribute('aria-pressed',item===btn)
    if(aquarium||aero)$('#caption').textContent=(media.indexOf(c)+1)+' / '+media.length+' · '+(btn.title||btn.textContent)
    const stage=$('#stage')
-   const slide=(key==='cap'&&/[a-k]/.test(c))||(key==='lift'&&'123'.includes(c))||(key==='hex'&&'345'.includes(c))||(key==='wind'&&/\d/.test(c))
+   const slide=(key==='cap'&&/[a-k]/.test(c))||(key==='lift'&&'123'.includes(c))||(key==='wind'&&/\d/.test(c))
    stage.classList.toggle('hexSlide',slide)
-   stage.classList.toggle('hexVideo',(key==='hex'&&c==='V')||(key==='cap'&&c==='T'))
+   stage.classList.toggle('hexVideo',(key==='cap'&&c==='T'))
    stage.classList.toggle('studio',photo&&Number(c)<6)
    const clip=key==='bunny'?({V:'bunny0',T:'bunny1'})[c]:key==='cap'?({V:'fill',W:'warp',T:'dosentest'})[c]:key==='wind'&&c==='S'?'stall':robot?({V:'finals',T:'testarm'})[c]:c==='V'?(key==='trophy'?'milling':key):null
    if(clip)stage.innerHTML=`<video controls playsinline muted preload="metadata"><source src="media/${clip}.mp4#t=0.1" type="video/mp4"><source src="media/${clip}.webm#t=0.1" type="video/webm"></video>`
