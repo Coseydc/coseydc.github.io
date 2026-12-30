@@ -58,17 +58,17 @@ function openHexStory(p){
  show(`<small>FHNW</small><h2 id="title">${name(p)}</h2>
  <div class="projectStory">
  ${shot(7,'01',tr('Sechs Beine, 18 Servos','Six Legs, 18 Servos'),
- tr('Ich habe die Mechanik in Fusion 360 konstruiert, die Teile gedruckt und den Hexapod montiert. Mein Projektpartner übernahm die Elektronik und die Software.','I designed the mechanism in Fusion 360, printed the parts and assembled the hexapod. My teammate handled the electronics and software.'))}
+ tr('Drei Servos pro Bein bewegen den Hexapod. Cosey konstruierte die Mechanik in Fusion 360, druckte die Bauteile und montierte den Roboter. Der Projektpartner übernahm Elektronik und Software.','Three servos drive each leg of the hexapod. Cosey designed the mechanism in Fusion 360, printed the parts and assembled the robot. The other team member handled the electronics and software.'))}
  ${shot(6,'02',tr('Ein Bein am Tischrand','A Single Leg on the Workbench'),
  tr('Am weissen Prototyp sind die drei Gelenke gut zu erkennen. Ein Servo schwenkt das Bein, die beiden anderen heben den Fuss und verändern seine Reichweite.','The white prototype shows the three joints. One servo swings the leg, while the other two lift the foot and adjust how far it reaches.'))}
  <figure><div class="model">${tr('3D-Modell wird geladen …','Loading 3D model…')}</div>
  ${note('03',tr('Vom Bein zum ganzen Roboter','From One Leg to the Full Robot'),tr('Dreh das Modell, um zu sehen, wie die sechs Beine am Mittelteil sitzen. Mit + und − kannst du die Gelenke genauer ansehen.','Rotate the model to see how the six legs attach to the central frame. Use + and − to inspect the joints.'))}</figure>
  ${shot(3,'04',tr('Platz für die Elektronik','Making Room for Electronics'),
- tr('Im CAD habe ich die Platinen auf dem Träger angeordnet. Unter ihnen bleibt Platz für die Kabel, die zu den Servos führen.','I laid out the boards on their mount in CAD, leaving space underneath for the servo cables.'))}
+ tr('Die Platinen sitzen so auf dem Träger, dass darunter Platz für die Servokabel bleibt.','The circuit boards sit on a mount with space underneath for the servo cables.'))}
  ${shot(4,'05',tr('35 Stunden und 30 Minuten Druckzeit','35 Hours and 30 Minutes of Printing'),
- tr('Für die Bauteile habe ich PETG und flexibles TPU verwendet. Auf dem Tisch liegen die Teile für die sechs Beine neben den beiden Rahmenplatten.','I printed the parts in PETG and flexible TPU. The parts for the six legs are laid out beside the two frame plates.'))}
+ tr('Die Bauteile bestehen aus PETG und flexiblem TPU. Auf dem Tisch liegen die Teile für alle sechs Beine neben den beiden Rahmenplatten.','The parts are printed in PETG and flexible TPU. The components for all six legs are laid out beside the two frame plates.'))}
  ${shot(9,'06',tr('Ein Bein in Einzelteilen','Parts for One Leg'),
- tr('Für ein Bein brauche ich drei Servos. Daneben liegen die weissen Servokreuze, Kugellager und gedruckten Halter.','Each leg uses three servos. Beside them are the white servo horns, ball bearings and printed brackets.'))}
+ tr('Zu jedem Bein gehören drei Servos. Daneben liegen die weissen Servokreuze, Kugellager und gedruckten Halter.','Each leg uses three servos. Beside them are the white servo horns, ball bearings and printed brackets.'))}
  ${shot(10,'07',tr('Der Servo am Fuss','The Foot Servo'),
  tr('In der Seitenansicht sieht man, wie der schwarze Servo zwischen den grauen Haltern sitzt. Am anderen Ende des schmalen Stegs ist das Kugellager zu sehen.','This side view shows the black servo between the grey brackets and the ball bearing at the other end of the narrow link.'))}
  <div class="storyPair">
@@ -78,7 +78,7 @@ function openHexStory(p){
  tr('Die Fussspitze und die beiden Gelenke liegen auf einer Linie. Die zwei Laschen unten verbinden das Bein mit dem Rahmen.','The foot tip and both joints line up. The two tabs at the bottom connect the leg to the frame.'))}
  </div>
  ${shot(13,'10',tr('Optimale Anordnung der Beine','Optimising the Leg Layout'),
- tr('Im CAD habe ich verglichen, wie viel Platz zwei benachbarte Beine beim Schwenken brauchen. Die blauen Kreise markieren die Drehpunkte am Rahmen. Die roten Linien zeigen, wie die Halter jeweils ausgerichtet sind.','I used CAD to compare how much room two neighbouring legs need as they swing. The blue circles mark the pivots on the frame. The red lines show the orientation of each mount.'))}
+ tr('Wie viel Platz brauchen zwei benachbarte Beine beim Schwenken? Im CAD-Vergleich markieren die blauen Kreise die Drehpunkte am Rahmen. Die roten Linien zeigen die Ausrichtung der Halter.','How much room do two neighbouring legs need to swing? In the CAD comparison, blue circles mark the pivots on the frame. Red lines show the orientation of the mounts.'))}
  ${shot(15,'11',tr('Montage am Rahmen','Mounting the Leg'),
  tr('Hier ist ein Bein am offenen Rahmen montiert. Die Servokabel führen nach innen zur Elektronik.','One leg is now attached to the open frame. The servo cables run inwards towards the electronics.'))}
  <div class="storyPair">
@@ -90,9 +90,9 @@ function openHexStory(p){
  ${shot(8,'14',tr('Die Füsse im Detail','A Closer Look at the Feet'),
  tr('An den hellen Fussspitzen sieht man, wo der Roboter den Boden berührt. Direkt dahinter sitzen die Gelenke mit ihren runden Abdeckungen.','The light-coloured tips show where the robot touches the floor. Just behind them are the round covers over the joints.'))}
  ${shot(5,'15',tr('Steuerung in Hexapod Studio','Control in Hexapod Studio'),
- tr('Mit R auf der Tastatur oder Y am Gamepad richtet sich der Roboter auf. In Hexapod Studio stellen wir Schrittlänge, Schrittfrequenz und Fusshöhe ein.','Pressing R on the keyboard or Y on the gamepad makes the robot stand up. In Hexapod Studio we set the stride length, step frequency and foot clearance.'))}
+ tr('Mit R auf der Tastatur oder Y am Gamepad richtet sich der Roboter auf. In Hexapod Studio lassen sich Schrittlänge, Schrittfrequenz und Fusshöhe einstellen.','Press R on the keyboard or Y on the gamepad to make the robot stand up. Hexapod Studio lets you adjust stride length, step frequency and foot clearance.'))}
  <details><summary>${tr('Wie bleibt der Fuss beim Neigen am Boden?','How Does Each Foot Stay in Place as the Body Tilts?')}</summary>
- <p>${tr('Wir geben vor, wo jeder Fuss stehen soll. Wenn wir den Körper neigen, berechnet Hexapod Studio mit inverser Kinematik die drei nötigen Gelenkwinkel pro Bein. Das Bildschirmmodell zeigt alle 18 Sollwinkel. Die Software berücksichtigt die Nullstellung und Drehrichtung jedes Servos, bevor der ESP32 die Befehle an die beiden Servomodule sendet.','We specify where each foot should stay. As we tilt the body, Hexapod Studio uses inverse kinematics to calculate the three joint angles for each leg. The on-screen model shows all 18 target angles. The software accounts for the zero position and direction of each servo before the ESP32 sends commands to the two servo controllers.')}</p></details>
+ <p>${tr('Die Position jedes Fusses am Boden ist vorgegeben. Neigt sich der Körper, berechnet Hexapod Studio mit inverser Kinematik die drei nötigen Gelenkwinkel pro Bein. Das Modell zeigt alle 18 Sollwinkel. Die Software berücksichtigt die Nullstellung und Drehrichtung jedes Servos, bevor der ESP32 die Befehle an die beiden Servomodule sendet.','Each foot has a fixed target position on the ground. As the body tilts, Hexapod Studio uses inverse kinematics to calculate the three joint angles for each leg. The model shows all 18 target angles. The software accounts for each servo’s zero position and direction of rotation before the ESP32 sends commands to the two servo controllers.')}</p></details>
  <figure><video controls playsinline muted preload="metadata" aria-label="${tr('Hexapod in Bewegung','Hexapod in motion')}"><source src="media/hex.mp4#t=0.1" type="video/mp4"><source src="media/hex.webm#t=0.1" type="video/webm"></video>
  ${note('16',tr('Der Dreibeingang in Bewegung','The Tripod Gait in Motion'),tr('Drei Füsse tragen den Körper, während die anderen drei zum nächsten Aufsetzpunkt schwingen. Dann wechseln die Gruppen. So läuft der Hexapod vorwärts, rückwärts und seitwärts und kann sich auf der Stelle drehen.','Three feet support the body while the other three swing forward to their next footholds. Then the groups switch roles. This lets the hexapod walk forwards, backwards and sideways and turn in place.'))}</figure>
  </div>`)
@@ -145,13 +145,13 @@ function cover(p){
 function render(){
  document.documentElement.lang=tr('de','en')
  document.title='Cosey Cuan | '+tr('Maschinenbau','Mechanical Engineering')
- $('#intro').textContent=tr('Ich studiere Maschinenbau an der FHNW. Hier zeige ich, was ich konstruiere, baue und teste.','I study mechanical engineering at FHNW. These are the mechanisms and prototypes I design, build and test.')
+ $('#intro').textContent=tr('Maschinenbaustudent an der FHNW. Projekte aus Studium und Freizeit vom Entwurf bis zum Test.','Mechanical engineering student at FHNW. Explore university and personal projects from the first sketch to prototype testing.')
  $('#portfolioLabel').textContent=tr('Projektportfolio','Project Portfolio')
  $('#language span').textContent=tr('EN','DE')
  $('#language').ariaLabel=tr('Switch to English','Auf Deutsch wechseln')
  $('#close').ariaLabel=tr('Schliessen','Close')
  $('#heading').textContent=$('#navProjects').textContent=tr('Projekte','Projects')
- $('#areas').textContent=tr('Über mich','About me')
+ $('#areas').textContent=tr('Profil','Profile')
  const options=['','FHNW','ETH Zürich','SJF','DIY','M','V']
  $('#filters').innerHTML=options.map(o=>`<button aria-pressed="${o===filter}">${labels[o]||org(o)||tr('Alle','All')}</button>`).join('')
  Array.from($('#filters').children).forEach((button,i)=>button.onclick=()=>{
@@ -295,7 +295,7 @@ $('#cards').onclick=e=>{
  const card=e.target.closest('.card')
  if(card)openProject(projects[card.dataset.index])
 }
-$('#areas').onclick=()=>show(`<small>${tr('Maschinenbau','Mechanical Engineering')}</small><h2 id="title">Cosey Dominic Cuan</h2><p>${tr('Nach meinem Studienbeginn an der ETH Zürich setze ich mein Maschinenbaustudium an der FHNW fort. Meine Schwerpunkte sind Produktentwicklung, Mechatronik, Faserverbundwerkstoffe und digitale Fertigung.','I started studying mechanical engineering at ETH Zurich and now continue my degree at FHNW. My interests include product design, mechatronics, composites and digital manufacturing.')}</p><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/cosey-dominic-cuan-150720331/">LinkedIn</a> <a class="contactEmail" href="mailto:coseycuan@gmail.com">coseycuan@gmail.com</a>`)
+$('#areas').onclick=()=>show(`<small>${tr('Maschinenbau','Mechanical Engineering')}</small><h2 id="title">Cosey Dominic Cuan</h2><p>${tr('Nach dem Start an der ETH Zürich setzt Cosey das Maschinenbaustudium an der FHNW fort. Im Mittelpunkt stehen Produktentwicklung, Mechatronik, Faserverbundwerkstoffe und digitale Fertigung.','Cosey started studying mechanical engineering at ETH Zurich and now studies at FHNW. Key interests include product development, mechatronics, composites and digital manufacturing.')}</p><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/cosey-dominic-cuan-150720331/">LinkedIn</a> <a class="contactEmail" href="mailto:coseycuan@gmail.com">coseycuan@gmail.com</a>`)
 modal.setAttribute('aria-labelledby','title')
 modal.onclose=()=>{clearMedia();$('article').replaceChildren()}
 $('#close').onclick=()=>modal.close()
