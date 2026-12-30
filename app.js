@@ -55,7 +55,7 @@ function openHexStory(p){
  }
  const note=(number,title,caption)=>`<figcaption><h3><span>${number}</span>${title}</h3><p>${caption}</p></figcaption>`
  show(`<small>FHNW</small><h2 id="title">${name(p)}</h2>
- <div class="hexStory">
+ <div class="projectStory">
  ${shot(7,'01',tr('Sechs Beine, 18 Servos','Six Legs, 18 Servos'),
  tr('Ich habe die Mechanik in Fusion 360 konstruiert, die Teile gedruckt und den Hexapod montiert. Mein Projektpartner übernahm die Elektronik und die Software.','I designed the mechanism in Fusion 360, printed the parts and assembled the hexapod. My teammate handled the electronics and software.'))}
  ${shot(6,'02',tr('Ein Bein am Tischrand','A Single Leg on the Workbench'),
@@ -66,7 +66,7 @@ function openHexStory(p){
  tr('Im CAD habe ich die Platinen auf dem Träger angeordnet. Unter ihnen bleibt Platz für die Kabel, die zu den Servos führen.','I laid out the boards on their mount in CAD, leaving space underneath for the servo cables.'))}
  ${shot(4,'05',tr('35 Stunden und 30 Minuten Druckzeit','35 Hours and 30 Minutes of Printing'),
  tr('Für die Bauteile habe ich PETG und flexibles TPU verwendet. Auf dem Tisch liegen die Teile für die sechs Beine neben den beiden Rahmenplatten.','I printed the parts in PETG and flexible TPU. The parts for the six legs are laid out beside the two frame plates.'))}
- <div class="hexPair">
+ <div class="storyPair">
  ${shot(1,'06',tr('Unter der Abdeckung','Under the Cover'),
  tr('Die Kabel aller sechs Beine laufen in der Mitte zusammen. Zwei Servomodule steuern die 18 Antriebe an.','The cables from all six legs meet in the centre. Two servo controllers drive the 18 motors.'))}
  ${shot(2,'07',tr('Blick von unten','Underneath the Robot'),
@@ -81,7 +81,7 @@ function openHexStory(p){
  <figure><video controls playsinline muted preload="metadata" aria-label="${tr('Hexapod in Bewegung','Hexapod in motion')}"><source src="media/hex.mp4#t=0.1" type="video/mp4"><source src="media/hex.webm#t=0.1" type="video/webm"></video>
  ${note('10',tr('Der Dreibeingang in Bewegung','The Tripod Gait in Motion'),tr('Drei Füsse tragen den Körper, während die anderen drei zum nächsten Aufsetzpunkt schwingen. Dann wechseln die Gruppen. So läuft der Hexapod vorwärts, rückwärts und seitwärts und kann sich auf der Stelle drehen.','Three feet support the body while the other three swing forward to their next footholds. Then the groups switch roles. This lets the hexapod walk forwards, backwards and sideways and turn in place.'))}</figure>
  </div>`)
- const root=$('.hexStory .model')
+ const root=$('.projectStory .model')
  const english=en
  const observer=new IntersectionObserver(async entries=>{
   if(!entries.some(entry=>entry.isIntersecting))return
@@ -132,16 +132,112 @@ function clearMedia(){
  dispose?.();dispose=null
  $('video')?.pause()
 }
+const sequences={
+ wind:'0 1 2 3 4 5 9 6 V 7 8 S',
+ picker:'8 01 25 6 7 M R 34 F T V',
+ board:'2 01 M V',
+ cap:'a i b M h d e f V W j k g T',
+ lift:'0 1 2 3 M',
+ camera:'3 1 45 67 M V',
+ trophy:'0 1 M 23 V 45 6',
+ table:'2 01',
+ tank:'a bc de fg hi j k lm n',
+ drawer:'h ab de fc g',
+ bunny:'0 12 V T',
+ aero:'a bc M de C f F gh ij P kl mn o K pq r s V'
+}
+const videoFiles={
+ wind:{V:'wind',S:'stall'},picker:{T:'testarm',V:'finals'},cap:{V:'fill',W:'warp',T:'dosentest'},
+ board:{V:'board'},camera:{V:'camera'},trophy:{V:'milling'},bunny:{V:'bunny0',T:'bunny1'},aero:{V:'aero'}
+}
+const projectTitles={
+ wind:windLabels,picker:robotLabels,cap:capLabels,aero:aeroLabels,trophy:trophyLabels,
+ board:[['Carbonlagen','Carbon Layers'],['Zuschnitt','Trimming the Fabric'],['Das Deck','The Deck']],
+ lift:[['Gesamtansicht','Overview'],['Top-down-Methode','Top-Down Design'],['Einzelteile','Components'],['Hubhöhe','Lift Height']],
+ camera:{1:['Gehäuseteile','Case Components'],3:['Kamera im Gehäuse','Camera in Its Case'],4:['Rückseite','Rear View'],5:['Daumenauflage','Thumb Rest'],6:['Bedientasten','Controls'],7:['Objektiveinfassung','Lens Surround']},
+ bunny:{0:['Auf dem Balkon','On the Balcony'],1:['Zwei Ebenen','Two Levels'],2:['Tür und Riegel','Door and Latch'],V:['Neues Dach','New Roof'],T:['Das Gehege in Nutzung','Inside the Enclosure']},
+ table:[['Untergestell','Frame'],['Tischplatte','Worktop'],['Der Druckplatz','The Workstation']]
+}
+const specialTitles={
+ board:{M:['Deck in 3D','Deck in 3D'],V:['Belastungstest','Load Test']},
+ camera:{M:['Gehäuse in 3D','Case in 3D'],V:['Griff und Bedienung','Grip and Controls']},
+ trophy:{M:['Pokal in 3D','Trophy in 3D'],V:['Frässimulation','Milling Simulation']},
+ lift:{M:['Antrieb und Führung','Drive and Guides']},
+ cap:{M:['Zwei Seiten für zwei Dosen','Two Sides for Two Cans']}
+}
+function storyModels(){
+ const english=en, releases=[], viewers=modal.querySelectorAll('[data-model]')
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   const root=entry.target
+   observer.unobserve(root)
+   load(root)
+  }
+ },{root:modal,rootMargin:'300px'})
+ async function load(root){
+  try{
+   const {view}=await import('./viewer.js?v=14')
+   if(!root.isConnected)return
+   const release=await view(root,root.dataset.model,english)
+   if(!root.isConnected){release?.();return}
+   releases.push(release)
+   root.querySelector('canvas').onwheel=null
+  }catch{
+   root.textContent=english?'3D view unavailable. Please check WebGL.':'3D-Ansicht nicht verfügbar. Bitte WebGL prüfen.'
+  }
+ }
+ for(const root of viewers)observer.observe(root)
+ const videos=modal.querySelectorAll('video')
+ const playback=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(!entry.isIntersecting)entry.target.pause()
+ },{root:modal})
+ for(const video of videos){
+  playback.observe(video)
+  video.onplay=()=>{for(const other of videos)if(other!==video)other.pause()}
+ }
+ dispose=()=>{
+  observer.disconnect()
+  playback.disconnect()
+  for(const video of videos)video.pause()
+  for(const release of releases)release?.()
+ }
+}
 function openProject(p){
- const [key,school,media]=p
+ clearMedia()
+ const [key,school]=p
  if(key==='hex')return openHexStory(p)
- const src=key==='wind'?'<a href="https://inspiration.sjf.ch/dynamischer-auftrieb-und-stroemungswiderstand-eines-fluegelprofils/" target="_blank" rel="noopener">'+tr('Projekt bei Schweizer Jugend forscht','Swiss Youth in Science project')+'</a>':''
- show(`<small>${org(school)}${key==='aero'?' · Work in Progress':''}</small><h2 id="title">${name(p)}</h2><div id="stage"></div><div id="tabs"></div><p>${p[en?6:4]}</p>${src}`)
- const tabs=$('#tabs')
- const aquarium=aquariumLabels[key]
- if(aquarium){
-  tabs.className='aquariumPhotos '+key
-  tabs.insertAdjacentHTML('beforebegin','<div id="caption" aria-live="polite"></div>')
+ let count=0
+ function figure(c){
+  const number=String(++count).padStart(2,'0')
+  const title=tr(...(specialTitles[key]?.[c]||projectTitles[key]?.[c]||aquariumLabels[key]?.[c.charCodeAt(0)-97]))
+  const caption=tr(...storyCopy[key][c])
+  const video=videoFiles[key]?.[c]
+  let content
+  if(video){
+   content=`<video controls playsinline muted preload="metadata" aria-label="${title}"><source src="media/${video}.mp4#t=0.1" type="video/mp4"><source src="media/${video}.webm#t=0.1" type="video/webm"></video>`
+  }else if(/[A-Z]/.test(c)){
+   const model=key==='aero'?'aero'+c:({F:'platform',R:'track'})[c]||key
+   content=`<div class="model" data-model="${model}">${tr('3D-Modell wird geladen …','Loading 3D model…')}</div>`
+  }else{
+   const url=image(p,c)
+   const [w,h]=photoSizes[url]
+   const studio=key==='picker'&&Number(c)<6
+   const full=tr('In voller Grösse öffnen','Open full size')
+   const slide=key==='wind'||key==='cap'||(key==='lift'&&c!=='0')
+   content=`<a href="${url}" aria-label="${title} · ${full}" target="_blank" rel="noopener"><span class="storyImage${studio?' studio':''}"><img width="${w}" height="${h}" src="${url}" alt="${title}" ${count>1?'loading="lazy"':''}></span>${slide?'<span class="enlarge">'+full+' ↗</span>':''}</a>`
+  }
+  return `<figure>${content}<figcaption><h3><span>${number}</span>${title}</h3><p>${caption}</p></figcaption></figure>`
+ }
+ const items=sequences[key].split(' ').map(group=>{
+  const figures=[...group].map(figure).join('')
+  return group.length===1?figures:'<div class="storyPair">'+figures+'</div>'
+ })
+ const links=key==='wind'?`<div class="storyLinks"><a href="media/sjf-2022.pdf" target="_blank" rel="noopener">${tr('SJF-Poster 2022 öffnen','Open 2022 SJF poster')} (PDF) ↗</a><a href="https://inspiration.sjf.ch/dynamischer-auftrieb-und-stroemungswiderstand-eines-fluegelprofils/" target="_blank" rel="noopener">${tr('Projekt bei Schweizer Jugend forscht','Swiss Youth in Science project')} ↗</a></div>`:''
+ show(`<small>${org(school)}${key==='aero'?' · Work in Progress':''}</small><h2 id="title">${name(p)}</h2>
+ <div class="projectStory"><div class="storyIntro"><p>${p[en?6:4]}</p></div>${items.join('')}${links}${key==='aero'?aeroDetails():''}</div>`)
+ storyModels()
+ if(aquariumLabels[key]){
   const other=projects.find(item=>item[0]===(key==='tank'?'drawer':'tank'))
   const link=document.createElement('button')
   link.className='related'
@@ -153,80 +249,6 @@ function openProject(p){
   }
   $('article').append(link)
  }
- if(key==='lift'){
-  const detail=document.createElement('p')
-  detail.textContent=tr('Beim Drehen der Handkurbel verschiebt die Gewindespindel die oberen Scherengelenke entlang der Führungsschienen. Je kleiner der horizontale Abstand zwischen den Gelenken wird, desto steiler stehen die Scherenarme und desto höher steigt die Tischplatte. Aus der Armlänge und diesem Abstand berechnete ich die Hubhöhe.','Turning the hand crank drives a threaded spindle that moves the upper sliding joints along their guides. As the horizontal distance between the joints decreases, the arms stand more upright and the tabletop rises. I used the arm length and this distance to calculate the lift height.')
-  $('article').append(detail)
- }
- if(key==='wind'){
-  tabs.className='windTabs'
-  tabs.insertAdjacentHTML('afterend',`<a href="media/sjf-2022.pdf" target="_blank" rel="noopener">${tr('SJF-Poster 2022 öffnen','Open 2022 SJF poster')} (PDF) ↗</a>`)
- }
- const aero=key==='aero'
- if(aero){
-  tabs.className='aeroTabs'
-  tabs.insertAdjacentHTML('beforebegin','<div id="caption" aria-live="polite"></div>')
-  $('article').insertAdjacentHTML('beforeend',aeroDetails())
- }
- const robot=key==='picker'
- const photos=document.createElement('div')
- if(robot||aero){
-  if(robot)tabs.className='robotTabs'
-  photos.className='robotPhotos'
-  tabs.append(photos)
- }
- let num=0
- for(const c of media){
-  const btn=document.createElement('button')
-  btn.textContent=labels[c]||tr('Bild ','Image ')+(++num)
-  if(key==='trophy'&&c==='V')btn.textContent=tr('Frässimulation','Milling simulation')
-  if(key==='trophy'&&trophyLabels[c])btn.textContent=tr(...trophyLabels[c])
-  if(key==='lift'&&c!=='M')btn.textContent=tr(...[['Gesamtansicht','Overview'],['Top-down-Methode','Top-down design'],['Einzelteile','Components'],['Hubhöhe','Lift height']][c])
-  if(key==='wind')btn.textContent=tr(...windLabels[c])
-  if(key==='bunny')btn.textContent=tr(...({
-   0:['Gesamtansicht','Overview'],1:['Innenraum','Interior'],2:['Tür und Riegel','Door and latch'],
-   V:['Video · Dacharbeiten','Video · Roofing'],T:['Video · Gehege in Nutzung','Video · Enclosure in use']
-  })[c])
-  if(key==='cap')btn.textContent=tr(...capLabels[c])
-  const photo=robot&&/\d/.test(c)
-  if(robot)btn.textContent=tr(...robotLabels[c])
-  if(aquarium)btn.textContent=tr(...aquarium[c.charCodeAt(0)-97])
-  if(aero)btn.textContent=(c==='V'?'▶ ':/[A-Z]/.test(c)?'3D · ':'')+tr(...aeroLabels[c])
-  if(photo||aquarium||(aero&&/[a-s]/.test(c))){
-   btn.title=btn.textContent
-   btn.innerHTML=`<img src="${image(p,c)}" alt="${btn.title}">`
-   if(aquarium)tabs.append(btn)
-   else photos.append(btn)
-  }else tabs.append(btn)
-  btn.onclick=async()=>{
-   clearMedia()
-   for(const item of tabs.querySelectorAll('button'))item.setAttribute('aria-pressed',item===btn)
-   if(aquarium||aero)$('#caption').textContent=(media.indexOf(c)+1)+' / '+media.length+' · '+(btn.title||btn.textContent)
-   const stage=$('#stage')
-   const slide=(key==='cap'&&/[a-k]/.test(c))||(key==='lift'&&'123'.includes(c))||(key==='wind'&&/\d/.test(c))
-   stage.classList.toggle('hexSlide',slide)
-   stage.classList.toggle('hexVideo',(key==='cap'&&c==='T'))
-   stage.classList.toggle('studio',photo&&Number(c)<6)
-   const clip=key==='bunny'?({V:'bunny0',T:'bunny1'})[c]:key==='cap'?({V:'fill',W:'warp',T:'dosentest'})[c]:key==='wind'&&c==='S'?'stall':robot?({V:'finals',T:'testarm'})[c]:c==='V'?(key==='trophy'?'milling':key):null
-   if(clip)stage.innerHTML=`<video controls playsinline muted preload="metadata"><source src="media/${clip}.mp4#t=0.1" type="video/mp4"><source src="media/${clip}.webm#t=0.1" type="video/webm"></video>`
-   else if(aero?/[A-Z]/.test(c):'MFR'.includes(c)){
-    stage.innerHTML='<div class="model">3D …</div>'
-    const root=$('.model')
-    try{
-     const {view}=await import('./viewer.js?v=14')
-     const release=await view(root,aero?'aero'+c:({F:'platform',R:'track'})[c]||key,en)
-     if(root.isConnected)dispose=release
-     else release?.()
-    }catch{
-     root.textContent=tr('3D konnte nicht geladen werden. Bitte WebGL prüfen oder ein Bild wählen.','Unable to load 3D. Check WebGL or choose an image.')
-    }
-   }else if(slide){
-    stage.innerHTML=`<a href="${image(p,c)}" target="_blank" rel="noopener"><img src="${image(p,c)}" alt="${btn.textContent}"><span>${tr('In voller Grösse öffnen','Open full size')} ↗</span></a>`
-   }else stage.innerHTML=`<img src="${image(p,c)}" alt="${name(p)} · ${btn.title||btn.textContent}">`
-  }
- }
- tabs.querySelectorAll('button')[key==='trophy'?media.indexOf('M'):key==='table'?2:0].click()
- if(media.length===1)tabs.hidden=true
 }
 $('#cards').onclick=e=>{
  const card=e.target.closest('.card')
