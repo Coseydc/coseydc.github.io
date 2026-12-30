@@ -117,6 +117,7 @@ function openHexStory(p){
  dispose=()=>observer.disconnect()
 }
 const covers = {
+ wind:['wind-impeller',0,0,400,''],
  hex:['hex-cover',0,-1.5,400,''],
  // Source, left, top and width of the detail, outline on a 400 × 300 reference grid.
  picker:['eth1',141,52,149,''],
@@ -133,7 +134,7 @@ const covers = {
 function cover(p){
  const [key,,media]=p
  if(!covers[key]){
-  const src=key==='wind'?'media/wind-cover.webp':image(p,media[0])
+  const src=image(p,media[0])
   return `<img loading="lazy" src="${src}" alt="">`
  }
  const [file,x,y,w,path]=covers[key]
