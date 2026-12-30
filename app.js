@@ -117,6 +117,7 @@ function openHexStory(p){
  dispose=()=>observer.disconnect()
 }
 const covers = {
+ hex:['hex-cover',0,-1.5,400,''],
  // Source, left, top and width of the detail, outline on a 400 × 300 reference grid.
  picker:['eth1',141,52,149,''],
  lift:['lift0',-33,-29,275,'M0 48L135 2L336 30L335 45L400 45V300H0Z'],
