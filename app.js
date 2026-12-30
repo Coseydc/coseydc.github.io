@@ -118,21 +118,18 @@ function openHexStory(p){
 }
 const covers = {
  // Source, left, top and width of the detail, outline on a 400 × 300 reference grid.
- hex:['hex8',159,58,199,'M179 248L197 181L208 146L211 122Q211 98 225 93Q235 89 243 108L277 116Q284 88 306 97L400 97V204L335 204Q332 243 309 232L302 211L260 207L246 204L201 257Q177 266 179 248Z'],
- wind:['tunnel0',112,-61,166,'M4 5Q66 5 104 55Q127 87 154 86L154 74H160V34L280 30V83H340V185H277V227H263L283 269H249L240 193H203L197 267H165L184 225H163V191Q128 191 106 232Q76 285 15 291Z'],
  picker:['eth1',141,52,149,''],
- board:['board2',89,102,273,'M121 253Q115 182 265 36Q275 28 327 36Q343 136 256 224Q201 276 158 283Q121 289 121 253Z'],
- cap:['capj',-33,-53,253,'M2 214L13 129Q13 126 20 126H38Q53 120 41 107H19L28 31L53 7L107 9V34Q113 48 122 36L124 9L177 10L201 36L224 5H280L281 40Q292 50 296 38V10H350V254H21Z'],
  lift:['lift0',-33,-29,275,'M0 48L135 2L336 30L335 45L400 45V300H0Z'],
  camera:['camera3',53,10,218,'M111 154Q85 142 87 119Q88 88 116 70Q132 60 148 69L191 99L242 66Q245 41 270 43L310 59L321 77L327 89L311 100L303 150L178 268Q161 282 148 268L125 244L109 180Q106 163 111 154Z'],
  trophy:['pokal1',154,-34,247,'M131 95L216 16L308 34L350 143L301 192L367 204L389 239L199 293L13 261L75 219L75 168L166 182Z'],
  table:['table0',20,13,200,'M0 61L82 34L315 67L314 72L308 72L276 190L259 189L276 85L191 85L183 163L166 162L170 84L113 81L116 229L87 228L76 80L28 76L44 178L26 181L6 64L0 64Z'],
- tank:['tanka',189,35,237,'M4 61L365 64L349 172L353 175L336 300H305L328 193L48 188L68 300H32Z'],
- drawer:['drawere',153,29,245,'M15 98L232 47L327 70L314 77L399 92V116L337 172L322 169L325 165L195 141L135 231L115 228L156 128Z'],
- bunny:['bunny2',140,-17,281,'M0 41L309 26L338 34L373 74L369 77L306 228L169 234L0 244Z'],
- aero:['aerod',-3,157,251,'M41 249Q38 223 81 201Q89 192 116 191L256 184Q275 184 295 195Q350 212 342 237Q339 262 296 272L105 283Q49 284 41 249Z']
 }
-function cover(key){
+function cover(p){
+ const [key,,media]=p
+ if(!covers[key]){
+  const src=key==='wind'?'media/wind-cover.webp':image(p,media[0])
+  return `<img loading="lazy" src="${src}" alt="">`
+ }
  const [file,x,y,w,path]=covers[key]
  const mask=path?`<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="crop-${key}" clipPathUnits="objectBoundingBox"><path transform="scale(.0025 .003333333333)" d="${path}"/></clipPath></defs></svg>`:''
  return `${mask}<img loading="lazy" src="media/${file}.webp" alt="" style="width:${40000/w}%;left:${-100*x/w}%;top:0;translate:0 ${-y/3}%;transform-origin:${(x+w/2)/4}% ${y/3}%;${path?'clip-path:url(#crop-'+key+')':''}">`
@@ -156,7 +153,7 @@ function render(){
   const [key,school,media]=p
   if(filter&&filter!==school&&!media.includes(filter))return ''
   const tags=[org(school),key==='aero'?'Work in Progress':'',media.includes('M')?'3D':'',media.includes('V')?'Video':''].filter(Boolean)
-  return `<button class="card" data-index="${i}"><span class="picture ${key}">${cover(key)}<span><span class="projectLabel">${tags.join(' · ')}</span></span></span><b>${name(p)}</b></button>`
+  return `<button class="card" data-index="${i}"><span class="picture ${key}${covers[key]?" detail":""}">${cover(p)}<span><span class="projectLabel">${tags.join(' · ')}</span></span></span><b>${name(p)}</b></button>`
  }).join('')
 }
 function show(html){
