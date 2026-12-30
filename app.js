@@ -45,11 +45,12 @@ const trophyLabels=[
 const labels={M:'3D',V:'Video'}
 function openHexStory(p){
  const shot=(id,number,title,caption)=>{
-  const [width,height]=[null,[1341,1200],[1109,1200],[1421,681],[1277,791],[1397,640],[2000,1500],[2000,1500],[2000,1500],[1800,1350],[1350,1800],[1350,1800],[1350,1800],[1350,1800],[1350,1800],[1800,1350]][id]
+  const [width,height]=[null,[1341,1200],[1109,1200],[1421,681],[1277,791],[1397,640],[2000,1500],[2000,1500],[2000,1500],[1800,1350],[889,266],[703,1300],[508,1227],[693,488],null,[1800,1350]][id]
+  const src=`media/hex${id}.webp${id>=10&&id<=13?'?v=45':''}`
   return `
   <figure>
-   <a href="media/hex${id}.webp" target="_blank" rel="noopener" aria-label="${title} · ${tr('In voller Grösse öffnen','Open full size')}">
-    <img src="media/hex${id}.webp" alt="${title}" width="${width}" height="${height}" ${id===7?'':'loading="lazy"'}></a>
+   <a href="${src}" target="_blank" rel="noopener" aria-label="${title} · ${tr('In voller Grösse öffnen','Open full size')}">
+    <img src="${src}" alt="${title}" width="${width}" height="${height}" ${id===7?'':'loading="lazy"'}></a>
    ${note(number,title,caption)}
   </figure>`
  }
@@ -68,36 +69,32 @@ function openHexStory(p){
  tr('Für die Bauteile habe ich PETG und flexibles TPU verwendet. Auf dem Tisch liegen die Teile für die sechs Beine neben den beiden Rahmenplatten.','I printed the parts in PETG and flexible TPU. The parts for the six legs are laid out beside the two frame plates.'))}
  ${shot(9,'06',tr('Ein Bein in Einzelteilen','Parts for One Leg'),
  tr('Für ein Bein brauche ich drei Servos. Daneben liegen die weissen Servokreuze, Kugellager und gedruckten Halter.','Each leg uses three servos. Beside them are the white servo horns, ball bearings and printed brackets.'))}
+ ${shot(10,'07',tr('Der Servo am Fuss','The Foot Servo'),
+ tr('In der Seitenansicht sieht man, wie der schwarze Servo zwischen den grauen Haltern sitzt. Am anderen Ende des schmalen Stegs ist das Kugellager zu sehen.','This side view shows the black servo between the grey brackets and the ball bearing at the other end of the narrow link.'))}
  <div class="storyPair">
- ${shot(10,'07',tr('Die Fussspitze','The Foot Tip'),
- tr('Zwei Schrauben halten die weisse Spitze am grauen Endstück.','Two screws secure the white tip to the grey end piece.'))}
- ${shot(11,'08',tr('Das äussere Gelenk','The Outer Joint'),
- tr('Zwei versenkte Schrauben sitzen sich auf der runden Abdeckung gegenüber. Links führt das Servokabel am Gelenk vorbei.','Two recessed screws sit opposite each other on the round cover. The servo cable runs along the left side of the joint.'))}
+ ${shot(11,'08',tr('Angewinkeltes Bein','Bent Leg'),
+ tr('Das mittlere Segment schwenkt nach rechts. Unter der runden Gelenkabdeckung ist der Servo durch die Öffnung im Halter sichtbar.','The middle segment swings to the right. The servo is visible through the opening just below the round joint cover.'))}
+ ${shot(12,'09',tr('Gestrecktes Bein','Extended Leg'),
+ tr('Die Fussspitze und die beiden Gelenke liegen auf einer Linie. Die zwei Laschen unten verbinden das Bein mit dem Rahmen.','The foot tip and both joints line up. The two tabs at the bottom connect the leg to the frame.'))}
  </div>
- <div class="storyPair">
- ${shot(12,'09',tr('Angewinkeltes Bein','Bent Leg'),
- tr('Bei angewinkeltem Bein ist der schwarze Servo zwischen den grauen Haltern gut zu sehen.','With the leg bent, the black servo is visible between the grey brackets.'))}
- ${shot(13,'10',tr('Gestrecktes Bein','Extended Leg'),
- tr('In dieser Stellung liegen die beiden Gelenke und die Fussspitze auf einer Linie.','In this position, the two joints line up with the tip of the foot.'))}
- </div>
- ${shot(14,'11',tr('Die Aufnahme am Bein','The Leg Mount'),
- tr('Am unteren Ende bilden zwei parallele Laschen die Gabel für die Verbindung mit dem Rahmen.','At the base of the leg, two parallel tabs form a fork that connects to the frame.'))}
- ${shot(15,'12',tr('Montage am Rahmen','Mounting the Leg'),
+ ${shot(13,'10',tr('Optimale Anordnung der Beine','Optimising the Leg Layout'),
+ tr('Im CAD habe ich verglichen, wie viel Platz zwei benachbarte Beine beim Schwenken brauchen. Die blauen Kreise markieren die Drehpunkte am Rahmen. Die roten Linien zeigen, wie die Halter jeweils ausgerichtet sind.','I used CAD to compare how much room two neighbouring legs need as they swing. The blue circles mark the pivots on the frame. The red lines show the orientation of each mount.'))}
+ ${shot(15,'11',tr('Montage am Rahmen','Mounting the Leg'),
  tr('Hier ist ein Bein am offenen Rahmen montiert. Die Servokabel führen nach innen zur Elektronik.','One leg is now attached to the open frame. The servo cables run inwards towards the electronics.'))}
  <div class="storyPair">
- ${shot(1,'13',tr('Unter der Abdeckung','Under the Cover'),
+ ${shot(1,'12',tr('Unter der Abdeckung','Under the Cover'),
  tr('Die Kabel aller sechs Beine laufen in der Mitte zusammen. Zwei Servomodule steuern die 18 Antriebe an.','The cables from all six legs meet in the centre. Two servo controllers drive the 18 motors.'))}
- ${shot(2,'14',tr('Blick von unten','Underneath the Robot'),
+ ${shot(2,'13',tr('Blick von unten','Underneath the Robot'),
  tr('Durch die Aussparung im unteren Rahmen ist der orangefarbene Akku zu sehen. Er sitzt zwischen den sechs Beinen.','The opening in the lower frame reveals the orange battery mounted between the six legs.'))}
  </div>
- ${shot(8,'15',tr('Die Füsse im Detail','A Closer Look at the Feet'),
+ ${shot(8,'14',tr('Die Füsse im Detail','A Closer Look at the Feet'),
  tr('An den hellen Fussspitzen sieht man, wo der Roboter den Boden berührt. Direkt dahinter sitzen die Gelenke mit ihren runden Abdeckungen.','The light-coloured tips show where the robot touches the floor. Just behind them are the round covers over the joints.'))}
- ${shot(5,'16',tr('Steuerung in Hexapod Studio','Control in Hexapod Studio'),
+ ${shot(5,'15',tr('Steuerung in Hexapod Studio','Control in Hexapod Studio'),
  tr('Mit R auf der Tastatur oder Y am Gamepad richtet sich der Roboter auf. In Hexapod Studio stellen wir Schrittlänge, Schrittfrequenz und Fusshöhe ein.','Pressing R on the keyboard or Y on the gamepad makes the robot stand up. In Hexapod Studio we set the stride length, step frequency and foot clearance.'))}
  <details><summary>${tr('Wie bleibt der Fuss beim Neigen am Boden?','How Does Each Foot Stay in Place as the Body Tilts?')}</summary>
  <p>${tr('Wir geben vor, wo jeder Fuss stehen soll. Wenn wir den Körper neigen, berechnet Hexapod Studio mit inverser Kinematik die drei nötigen Gelenkwinkel pro Bein. Das Bildschirmmodell zeigt alle 18 Sollwinkel. Die Software berücksichtigt die Nullstellung und Drehrichtung jedes Servos, bevor der ESP32 die Befehle an die beiden Servomodule sendet.','We specify where each foot should stay. As we tilt the body, Hexapod Studio uses inverse kinematics to calculate the three joint angles for each leg. The on-screen model shows all 18 target angles. The software accounts for the zero position and direction of each servo before the ESP32 sends commands to the two servo controllers.')}</p></details>
  <figure><video controls playsinline muted preload="metadata" aria-label="${tr('Hexapod in Bewegung','Hexapod in motion')}"><source src="media/hex.mp4#t=0.1" type="video/mp4"><source src="media/hex.webm#t=0.1" type="video/webm"></video>
- ${note('17',tr('Der Dreibeingang in Bewegung','The Tripod Gait in Motion'),tr('Drei Füsse tragen den Körper, während die anderen drei zum nächsten Aufsetzpunkt schwingen. Dann wechseln die Gruppen. So läuft der Hexapod vorwärts, rückwärts und seitwärts und kann sich auf der Stelle drehen.','Three feet support the body while the other three swing forward to their next footholds. Then the groups switch roles. This lets the hexapod walk forwards, backwards and sideways and turn in place.'))}</figure>
+ ${note('16',tr('Der Dreibeingang in Bewegung','The Tripod Gait in Motion'),tr('Drei Füsse tragen den Körper, während die anderen drei zum nächsten Aufsetzpunkt schwingen. Dann wechseln die Gruppen. So läuft der Hexapod vorwärts, rückwärts und seitwärts und kann sich auf der Stelle drehen.','Three feet support the body while the other three swing forward to their next footholds. Then the groups switch roles. This lets the hexapod walk forwards, backwards and sideways and turn in place.'))}</figure>
  </div>`)
  const root=$('.projectStory .model')
  const english=en
