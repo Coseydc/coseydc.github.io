@@ -186,7 +186,7 @@ $('#cards').onclick=e=>{
  const card=e.target.closest('.card')
  if(card)openProject(projects[card.dataset.index])
 }
-$('#areas').onclick=()=>show(`<small>${tr('Maschinenbau','Mechanical Engineering')}</small><h2 id="title">Cosey Dominic Cuan</h2><p>${tr('Nach meinem Studienbeginn an der ETH Zürich setze ich mein Maschinenbaustudium an der FHNW fort. Meine Schwerpunkte sind Produktentwicklung, Mechatronik, Faserverbundwerkstoffe und digitale Fertigung.','I started studying mechanical engineering at ETH Zurich and now continue my degree at FHNW. My interests include product design, mechatronics, composites and digital manufacturing.')}</p><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/cosey-dominic-cuan-150720331/">LinkedIn</a>`)
+$('#areas').onclick=()=>show(`<small>${tr('Maschinenbau','Mechanical Engineering')}</small><h2 id="title">Cosey Dominic Cuan</h2><p>${tr('Nach meinem Studienbeginn an der ETH Zürich setze ich mein Maschinenbaustudium an der FHNW fort. Meine Schwerpunkte sind Produktentwicklung, Mechatronik, Faserverbundwerkstoffe und digitale Fertigung.','I started studying mechanical engineering at ETH Zurich and now continue my degree at FHNW. My interests include product design, mechatronics, composites and digital manufacturing.')}</p><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/cosey-dominic-cuan-150720331/">LinkedIn</a> <a class="contactEmail" href="mailto:coseycuan@gmail.com">coseycuan@gmail.com</a>`)
 modal.setAttribute('aria-labelledby','title')
 modal.onclose=()=>{clearMedia();$('article').replaceChildren()}
 $('#close').onclick=()=>modal.close()

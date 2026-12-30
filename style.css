@@ -68,6 +68,8 @@ canvas:active{cursor:grabbing}
 #tabs button[aria-pressed=true]{background:var(--blue);color:white}
 article p{margin-top:16px}
 #tabs:not([hidden])+p{margin-top:48px}
+.contactEmail{margin-inline-start:12px;overflow-wrap:anywhere}
+@media(max-width:480px){article .contactEmail{display:block;margin:8px 0 0;width:fit-content;max-width:100%}}
 article a{color:var(--blue);display:inline-block;margin-top:14px;text-decoration:underline}
 @media(max-width:680px){dialog{padding:18px}#stage{height:34dvh}}
 @media(prefers-reduced-motion:reduce){.picture img{transition:none}}
