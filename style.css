@@ -45,6 +45,7 @@ h3{margin-bottom:6px}
 #cards{row-gap:36px;align-items:start}
 .picture img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .picture.detail img{position:absolute;display:block;height:auto}
+.picture.drawer>span{left:auto;right:10px}
 .picture.hex img{object-position:50% 61%}
 .picture.aero img{object-fit:contain}
 .card:hover img{transform:scale(1.04)}
